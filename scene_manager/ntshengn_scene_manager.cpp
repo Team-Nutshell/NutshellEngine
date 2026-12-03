@@ -409,6 +409,16 @@ void NtshEngn::SceneManager::createEntitiesFromScene(const std::string& filePath
 					}
 				}
 
+				if (collidableNode.contains("excludedEntityGroups")) {
+					const JSON::Node& excludedEntityGroupsNode = collidableNode["excludedEntityGroups"];
+
+					for (size_t j = 0; j < excludedEntityGroupsNode.size(); j++) {
+						const JSON::Node& excludedEntityGroupNode = excludedEntityGroupsNode[j];
+
+						collidable.excludedEntityGroups.insert(excludedEntityGroupNode.getString());
+					}
+				}
+
 				m_ecs->addComponent(entity, collidable);
 			}
 
