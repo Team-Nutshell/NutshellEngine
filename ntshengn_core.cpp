@@ -221,6 +221,8 @@ void NtshEngn::Core::update() {
 		// Update
 		m_profiler.startBlock("Frame");
 
+		m_frameLimiter.update(dt);
+
 		m_profiler.startBlock("Update Networking");
 		m_networking.update();
 		m_profiler.endBlock();

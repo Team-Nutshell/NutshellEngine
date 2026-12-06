@@ -3,6 +3,16 @@
 #include <chrono>
 #include <cstdint>
 
+void NtshEngn::FrameLimiter::update(float dt) {
+	m_fpsTimer += dt;
+	m_fpsCount++;
+	if (m_fpsTimer >= 1.0f) {
+		m_fps = m_fpsCount;
+		m_fpsCount = 0;
+		m_fpsTimer -= 1.0f;
+	}
+}
+
 void NtshEngn::FrameLimiter::wait(double frameStart) {
 	using namespace std::chrono_literals;
 
@@ -26,4 +36,8 @@ void NtshEngn::FrameLimiter::setMaxFPS(uint32_t maxFPS) {
 
 uint32_t NtshEngn::FrameLimiter::getMaxFPS() {
 	return m_maxFPS;
+}
+
+uint32_t NtshEngn::FrameLimiter::getFPS() {
+	return m_fps;
 }
