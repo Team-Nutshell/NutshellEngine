@@ -316,6 +316,12 @@ void NtshEngn::SceneManager::createEntitiesFromScene(const std::string& filePath
 					rigidbody.dynamicFriction = dynamicFrictionNode.getNumber();
 				}
 
+				if (rigidbodyNode.contains("interpolatesRender")) {
+					const JSON::Node& interpolatesRenderNode = rigidbodyNode["interpolatesRender"];
+
+					rigidbody.interpolatesRender = interpolatesRenderNode.getBoolean();
+				}
+
 				m_ecs->addComponent(entity, rigidbody);
 			}
 
