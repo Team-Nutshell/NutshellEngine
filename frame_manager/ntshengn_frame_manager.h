@@ -1,9 +1,9 @@
 #pragma once
-#include "../Common/frame_limiter/ntshengn_frame_limiter_interface.h"
+#include "../Common/frame_manager/ntshengn_frame_manager_interface.h"
 
 namespace NtshEngn {
 
-	class FrameLimiter : public FrameLimiterInterface {
+	class FrameManager : public FrameManagerInterface {
 	public:
 		void update(float dt);
 

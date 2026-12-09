@@ -1,9 +1,9 @@
-#include "ntshengn_frame_limiter.h"
+#include "ntshengn_frame_manager.h"
 #include <thread>
 #include <chrono>
 #include <cstdint>
 
-void NtshEngn::FrameLimiter::update(float dt) {
+void NtshEngn::FrameManager::update(float dt) {
 	m_fpsTimer += dt;
 	m_fpsCount++;
 	if (m_fpsTimer >= 1.0f) {
@@ -13,7 +13,7 @@ void NtshEngn::FrameLimiter::update(float dt) {
 	}
 }
 
-void NtshEngn::FrameLimiter::wait(double frameStart) {
+void NtshEngn::FrameManager::wait(double frameStart) {
 	using namespace std::chrono_literals;
 
 	if (m_maxFPS != 0) {
@@ -30,14 +30,14 @@ void NtshEngn::FrameLimiter::wait(double frameStart) {
 	}
 }
 
-void NtshEngn::FrameLimiter::setMaxFPS(uint32_t maxFPS) {
+void NtshEngn::FrameManager::setMaxFPS(uint32_t maxFPS) {
 	m_maxFPS = maxFPS;
 }
 
-uint32_t NtshEngn::FrameLimiter::getMaxFPS() {
+uint32_t NtshEngn::FrameManager::getMaxFPS() {
 	return m_maxFPS;
 }
 
-uint32_t NtshEngn::FrameLimiter::getFPS() {
+uint32_t NtshEngn::FrameManager::getFPS() {
 	return m_fps;
 }

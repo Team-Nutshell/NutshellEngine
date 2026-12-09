@@ -69,8 +69,8 @@ void NtshEngn::Scripting::setAssetManager(AssetManager* assetManager) {
 	m_assetManager = assetManager;
 }
 
-void NtshEngn::Scripting::setFrameLimiter(FrameLimiter* frameLimiter) {
-	m_frameLimiter = frameLimiter;
+void NtshEngn::Scripting::setFrameManager(FrameManager* frameManager) {
+	m_frameManager = frameManager;
 }
 
 void NtshEngn::Scripting::setJobSystem(JobSystem* jobSystem) {
@@ -100,7 +100,7 @@ void NtshEngn::Scripting::onEntityComponentAdded(Entity entity, Component compon
 		script->setCommandLine(m_commandLine);
 		script->setECS(m_ecs);
 		script->setAssetManager(m_assetManager);
-		script->setFrameLimiter(m_frameLimiter);
+		script->setFrameManager(m_frameManager);
 		script->setJobSystem(m_jobSystem);
 		script->setProfiler(m_profiler);
 		script->setNetworking(m_networking);

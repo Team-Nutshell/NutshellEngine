@@ -11,7 +11,7 @@
 #include "asset_manager/ntshengn_asset_manager.h"
 #include "job_system/ntshengn_job_system.h"
 #include "profiler/ntshengn_profiler.h"
-#include "frame_limiter/ntshengn_frame_limiter.h"
+#include "frame_manager/ntshengn_frame_manager.h"
 #include "scene_manager/ntshengn_scene_manager.h"
 #include "Common/script/ntshengn_script_manager_interface.h"
 #include "networking/ntshengn_networking.h"
@@ -40,7 +40,7 @@ namespace NtshEngn {
 
 		AssetManager* getAssetManager();
 
-		FrameLimiter* getFrameLimiter();
+		FrameManager* getFrameManager();
 
 		JobSystem* getJobSystem();
 
@@ -74,7 +74,7 @@ namespace NtshEngn {
 
 		void passAssetManager();
 
-		void passFrameLimiter();
+		void passFrameManager();
 
 		void initializeJobSystem();
 		void passJobSystem();
@@ -118,7 +118,7 @@ namespace NtshEngn {
 
 		AssetManager m_assetManager;
 
-		FrameLimiter m_frameLimiter;
+		FrameManager m_frameManager;
 
 		JobSystem m_jobSystem;
 

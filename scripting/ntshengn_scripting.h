@@ -7,7 +7,7 @@
 #include "../asset_manager/ntshengn_asset_manager.h"
 #include "../job_system/ntshengn_job_system.h"
 #include "../profiler/ntshengn_profiler.h"
-#include "../frame_limiter/ntshengn_frame_limiter.h"
+#include "../frame_manager/ntshengn_frame_manager.h"
 #include "../networking/ntshengn_networking.h"
 #include <unordered_map>
 #include <set>
@@ -28,7 +28,7 @@ namespace NtshEngn {
 		void setCommandLine(CommandLine* commandLine);
 		void setECS(ECS* ecs);
 		void setAssetManager(AssetManager* assetManager);
-		void setFrameLimiter(FrameLimiter* frameLimiter);
+		void setFrameManager(FrameManager* frameManager);
 		void setJobSystem(JobSystem* jobSystem);
 		void setProfiler(Profiler* profiler);
 		void setNetworking(Networking* networking);
@@ -51,7 +51,7 @@ namespace NtshEngn {
 
 		AssetManager* m_assetManager = nullptr;
 
-		FrameLimiter* m_frameLimiter = nullptr;
+		FrameManager* m_frameManager = nullptr;
 
 		JobSystem* m_jobSystem = nullptr;
 

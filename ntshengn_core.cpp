@@ -34,7 +34,7 @@ void NtshEngn::Core::run(const std::string& optionsFilePath, const CommandLine& 
 		}
 
 		if (optionsRoot.contains("maxFPS")) {
-			m_frameLimiter.setMaxFPS(static_cast<uint32_t>(optionsRoot["maxFPS"].getNumber()));
+			m_frameManager.setMaxFPS(static_cast<uint32_t>(optionsRoot["maxFPS"].getNumber()));
 		}
 
 		if (optionsRoot.contains("firstScenePath")) {
@@ -119,8 +119,8 @@ NtshEngn::AssetManager* NtshEngn::Core::getAssetManager() {
 	return &m_assetManager;
 }
 
-NtshEngn::FrameLimiter* NtshEngn::Core::getFrameLimiter() {
-	return &m_frameLimiter;
+NtshEngn::FrameManager* NtshEngn::Core::getFrameManager() {
+	return &m_frameManager;
 }
 
 NtshEngn::JobSystem* NtshEngn::Core::getJobSystem() {
@@ -171,8 +171,8 @@ void NtshEngn::Core::init(int windowWidth, int windowHeight, const std::string& 
 	// Pass Asset Manager
 	passAssetManager();
 
-	// Pass Frame Limiter
-	passFrameLimiter();
+	// Pass Frame Manager
+	passFrameManager();
 
 	// Initialize Job System
 	initializeJobSystem();
@@ -221,7 +221,7 @@ void NtshEngn::Core::update() {
 		// Update
 		m_profiler.startBlock("Frame");
 
-		m_frameLimiter.update(dt);
+		m_frameManager.update(dt);
 
 		m_profiler.startBlock("Update Networking");
 		m_networking.update();
@@ -253,8 +253,8 @@ void NtshEngn::Core::update() {
 
 		applicationClose = m_windowModule ? !m_windowModule->isWindowOpen(m_windowModule->getMainWindowID()) : true;
 
-		m_profiler.startBlock("Wait Frame Limiter");
-		m_frameLimiter.wait(currentFrame);
+		m_profiler.startBlock("Wait Frame Manager");
+		m_frameManager.wait(currentFrame);
 		m_profiler.endBlock();
 
 		m_profiler.endBlock();
@@ -487,8 +487,14 @@ void NtshEngn::Core::passAssetManager() {
 	m_sceneManager.setAssetManager(&m_assetManager);
 }
 
-void NtshEngn::Core::passFrameLimiter() {
-	m_scripting.setFrameLimiter(&m_frameLimiter);
+void NtshEngn::Core::passFrameManager() {
+	NTSHENGN_POINTER_EXECUTE(m_graphicsModule, setFrameManager(&m_frameManager));
+	NTSHENGN_POINTER_EXECUTE(m_physicsModule, setFrameManager(&m_frameManager));
+	m_scripting.setFrameManager(&m_frameManager);
+	NTSHENGN_POINTER_EXECUTE(m_windowModule, setFrameManager(&m_frameManager));
+	NTSHENGN_POINTER_EXECUTE(m_audioModule, setFrameManager(&m_frameManager));
+	NTSHENGN_POINTER_EXECUTE(m_assetLoaderModule, setFrameManager(&m_frameManager));
+	NTSHENGN_POINTER_EXECUTE(m_platformModule, setFrameManager(&m_frameManager));
 }
 
 void NtshEngn::Core::initializeJobSystem() {
