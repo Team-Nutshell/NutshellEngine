@@ -280,10 +280,10 @@ void NtshEngn::SceneManager::createEntitiesFromScene(const std::string& filePath
 					rigidbody.isAffectedByConstants = isAffectedByConstantsNode.getBoolean();
 				}
 
-				if (rigidbodyNode.contains("lockRotation")) {
-					const JSON::Node& lockRotationNode = rigidbodyNode["lockRotation"];
+				if (rigidbodyNode.contains("isRotationLocked")) {
+					const JSON::Node& isRotationLockedNode = rigidbodyNode["isRotationLocked"];
 
-					rigidbody.lockRotation = lockRotationNode.getBoolean();
+					rigidbody.isRotationLocked = isRotationLockedNode.getBoolean();
 				}
 
 				if (rigidbodyNode.contains("mass")) {
